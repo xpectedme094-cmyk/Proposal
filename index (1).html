@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Sangia ❤️</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      height: 100vh;
+      overflow: hidden;
+      margin: 0;
+    }
+
+    h1 {
+      margin-top: 60px;
+      font-size: 2.3rem;
+      padding: 0 20px;
+    }
+
+    .buttons {
+      margin-top: 30px;
+    }
+
+    button {
+      padding: 15px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 10px;
+      transition: 0.3s;
+    }
+
+    #yesBtn {
+      background-color: #4CAF50;
+      color: white;
+      font-size: 20px;
+    }
+
+    #noBtn {
+      background-color: #f44336;
+      color: white;
+      position: absolute;
+    }
+
+    #message {
+      margin-top: 20px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      padding: 0 20px;
+    }
+
+    #loveLetter {
+      display: none;
+      margin: 30px auto;
+      max-width: 600px;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      font-size: 1.1rem;
+      line-height: 1.7;
+    }
+
+    img {
+      width: 200px;
+      border-radius: 20px;
+      margin-top: 15px;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="question">Sangia Mishra, will you marry me? 💍</h1>
+
+  <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+
+  <div class="buttons">
+    <button id="yesBtn">Yes ❤️</button>
+    <button id="noBtn">No 😢</button>
+  </div>
+
+  <div id="message"></div>
+
+  <div id="loveLetter">
+    <h2>For You ❤️</h2>
+    <p>
+      Dear Sangia,
+      <br><br>
+      From the moment you came into my life, everything became brighter, happier, and more meaningful.
+      You are my smile, my peace, and my biggest happiness.
+      <br><br>
+      Every little moment with you feels special, and I can't imagine a future without you in it.
+      I want to laugh with you, grow with you, and stand by you in every phase of life.
+      <br><br>
+      I promise to always support you, care for you, and love you endlessly.
+      <br><br>
+      So today, with all my heart, I ask you...
+      will you be mine forever?
+      <br><br>
+      Yours forever ❤️
+    </p>
+  </div>
+
+  <canvas id="confetti"></canvas>
+
+  <audio id="bgMusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+  </audio>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const question = document.getElementById('question');
+    const message = document.getElementById('message');
+    const music = document.getElementById('bgMusic');
+    const letter = document.getElementById('loveLetter');
+
+    let noClicks = 0;
+
+    const funnyQuestions = [
+      "Are you serious? 😳",
+      "Think again! 😜",
+      "Really really sure? 😭",
+      "Last chance!! 😅",
+      "You’re breaking my heart 💔",
+      "I’ll bring you food always 🍜",
+      "Still no?? 😳"
+    ];
+
+    document.body.addEventListener('click', () => {
+      music.play();
+    }, { once: true });
+
+    noBtn.addEventListener('mouseover', () => {
+      if (noClicks > 3) moveButton();
+    });
+
+    noBtn.addEventListener('click', () => {
+      noClicks++;
+
+      if (noClicks < funnyQuestions.length) {
+        question.innerText = funnyQuestions[noClicks];
+      } else {
+        question.innerText = "I'll never give up on us 😝";
+      }
+
+      let size = parseInt(window.getComputedStyle(yesBtn).fontSize);
+      yesBtn.style.fontSize = (size + 6) + 'px';
+
+      moveButton();
+    });
+
+    yesBtn.addEventListener('click', () => {
+      question.innerText = "YAY Sangia!!! 💍❤️";
+      message.innerText = "You just made me the happiest person alive ❤️";
+      noBtn.style.display = 'none';
+      letter.style.display = 'block';
+      startConfetti();
+    });
+
+    function moveButton() {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    }
+
+    moveButton();
+
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let pieces = [];
+
+    function startConfetti() {
+      for (let i = 0; i < 150; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          size: Math.random() * 10 + 5,
+          speed: Math.random() * 3 + 2
+        });
+      }
+      animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      pieces.forEach(p => {
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+        p.y += p.speed;
+        if (p.y > canvas.height) p.y = 0;
+      });
+
+      requestAnimationFrame(animateConfetti);
+    }
+  </script>
+
+</body>
+</html>
